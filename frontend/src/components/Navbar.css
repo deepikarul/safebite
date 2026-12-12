@@ -65,7 +65,7 @@
 }
 .navbar-account__error {
   max-width: 17rem;
-  color: #9b341d;
+  color: var(--red);
 }
 
 .navbar-links a {

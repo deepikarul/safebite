@@ -16,7 +16,7 @@
 }
 
 .category-button:hover {
-  background: #eaf2ec;
+  background: var(--green-light);
 }
 
 .category-button-active {
@@ -25,7 +25,7 @@
 }
 
 .category-button-active:hover {
-  background: #255638;
+  background: var(--green-dark);
 }
 
 @media (max-width: 800px) {

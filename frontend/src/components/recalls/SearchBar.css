@@ -18,7 +18,7 @@
   min-width: 0;
   padding: 0.7rem 1rem;
   font: inherit;
-  border: 2px solid #d9cfc1;
+  border: 2px solid var(--muted);
   border-radius: 999px;
   background: white;
 }
@@ -40,5 +40,5 @@
 }
 
 .search-bar button:hover {
-  background: #255638;
+  background: var(--green-dark);
 }

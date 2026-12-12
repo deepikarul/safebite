@@ -15,7 +15,7 @@
 }
 
 .grocery-cta-button:hover {
-  background: #cf6f2a;
+  background: var(--orange);
 }
 
 .grocery-cta p {

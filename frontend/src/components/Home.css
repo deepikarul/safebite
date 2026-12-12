@@ -52,7 +52,7 @@
   max-width: 76rem;
   margin: 0 auto;
   padding: 2rem clamp(1rem, 4vw, 3rem) 4rem;
-  color: var(--ink, #2b2420);
+  color: var(--ink);
   line-height: 1.6;
   overflow-wrap: anywhere;
 }

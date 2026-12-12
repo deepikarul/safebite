@@ -1,7 +1,7 @@
 .site-footer {
-  border-top: 1px solid var(--orange, #e8833a);
-  background: var(--cream, #fdf6e9);
-  color: var(--muted, #6b5f56);
+  border-top: 1px solid var(--orange);
+  background: var(--cream);
+  color: var(--muted);
   font-size: 0.875rem;
 }
 
@@ -32,16 +32,16 @@
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  color: var(--green, #2f6b45);
+  color: var(--green);
   text-underline-offset: 0.2em;
 }
 
 .site-footer a:hover {
-  color: var(--ink, #2b2420);
+  color: var(--ink);
 }
 
 .site-footer a:focus-visible {
-  outline: 3px solid var(--green, #2f6b45);
+  outline: 3px solid var(--green);
   outline-offset: 3px;
 }
 

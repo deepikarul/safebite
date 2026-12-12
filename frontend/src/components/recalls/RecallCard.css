@@ -5,7 +5,7 @@
   padding: 1.25rem;
   text-align: center;
   background: white;
-  border: 1px solid #eadfcf;
+  border: 1px solid var(--border);
   border-radius: 16px;
 }
 
@@ -44,20 +44,20 @@
 }
 
 .recall-badge-class1 {
-  color: #8f1d17;
-  background: #fbe4e2;
+  color: var(--red);
+  background: var(--red-light);
 }
 .recall-badge-class2 {
-  color: #8a4a0c;
-  background: #fdebd6;
+  color: var(--red);
+  background: var(--red-light);
 }
 .recall-badge-class3 {
-  color: #4f4a44;
-  background: #ece8e2;
+  color: var(--muted);
+  background: var(--border);
 }
 .recall-badge-status {
   color: var(--green);
-  background: #e3f0e7;
+  background: var(--green-light);
 }
 
 .recall-card-reason {
@@ -78,7 +78,7 @@
 .recall-card-allergens li {
   padding: 0.15rem 0.55rem;
   font-size: 0.8rem;
-  border: 1px solid #d9cfc1;
+  border: 1px solid var(--muted);
   border-radius: 999px;
 }
 
@@ -87,7 +87,7 @@
   gap: 0.5rem;
   margin: auto 0 0;
   padding-top: 0.75rem;
-  border-top: 1px solid #f0e8dc;
+  border-top: 1px solid var(--border);
   font-size: 0.85rem;
 }
 
