@@ -8,14 +8,14 @@
 .grocery-cta-button {
   padding: 0.7rem 1.4rem;
   font-weight: 700;
-  color: white;
+  color: var(--ink);
   text-decoration: none;
   background: var(--orange);
   border-radius: 999px;
 }
 
 .grocery-cta-button:hover {
-  background: var(--orange);
+  text-decoration: underline;
 }
 
 .grocery-cta p {
