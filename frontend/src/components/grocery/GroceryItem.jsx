@@ -67,10 +67,15 @@ function GroceryItem({ item, onUpdate, onDelete, onShowRecalls }) {
             onChange={setName}
             disabled={busy}
           />
-          <button type="submit" disabled={busy}>
+          <button type="submit" className="grocery-item__save" disabled={busy}>
             Save
           </button>
-          <button type="button" onClick={handleCancel} disabled={busy}>
+          <button
+            type="button"
+            className="grocery-item__cancel"
+            onClick={handleCancel}
+            disabled={busy}
+          >
             Cancel
           </button>
         </form>
@@ -101,7 +106,12 @@ function GroceryItem({ item, onUpdate, onDelete, onShowRecalls }) {
             >
               Edit
             </button>
-            <button type="button" onClick={handleDelete} disabled={busy}>
+            <button
+              type="button"
+              className="grocery-item__remove"
+              onClick={handleDelete}
+              disabled={busy}
+            >
               Remove
             </button>
           </div>

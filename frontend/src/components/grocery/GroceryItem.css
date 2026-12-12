@@ -61,6 +61,22 @@
   cursor: pointer;
 }
 
+.grocery-item button.grocery-item__save {
+  color: white;
+  background: var(--green);
+}
+
+.grocery-item button.grocery-item__remove {
+  color: white;
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.grocery-item button.grocery-item__cancel {
+  color: var(--red);
+  border-color: var(--red);
+}
+
 .grocery-item button:disabled {
   opacity: 0.5;
   cursor: not-allowed;

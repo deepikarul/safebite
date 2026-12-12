@@ -84,12 +84,6 @@
   border-bottom-color: var(--green);
 }
 
-.navbar-link-unavailable {
-  color: var(--muted);
-  font-weight: 700;
-  cursor: not-allowed;
-}
-
 @media (max-width: 600px) {
   .navbar {
     justify-content: center;

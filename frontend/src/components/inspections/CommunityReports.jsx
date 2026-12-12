@@ -407,7 +407,7 @@ function CommunityReports({ restaurantId }) {
                         </button>
 
                         <button
-                          className="community-reports__button"
+                          className="community-reports__button community-reports__button--danger"
                           type="button"
                           disabled={controlsDisabled}
                           aria-expanded={
@@ -449,7 +449,7 @@ function CommunityReports({ restaurantId }) {
 
                           <div className="community-reports__report-actions">
                             <button
-                              className="community-reports__button"
+                              className="community-reports__button community-reports__button--cancel"
                               ref={cancelDeleteRef}
                               type="button"
                               disabled={isMutating}

@@ -126,6 +126,11 @@
   color: #fff;
 }
 
+.community-reports .community-reports__button--cancel:not(:disabled) {
+  border-color: var(--red);
+  color: var(--red);
+}
+
 .community-reports .community-reports__button:not(:disabled):hover {
   background: var(--sb-color-surface, var(--cream));
 }

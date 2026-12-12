@@ -23,14 +23,7 @@ function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/recalls" element={<RecallsPage />} />
-              <Route
-                path="/restaurants"
-                element={
-                  <main>
-                    <InspectionsPage />
-                  </main>
-                }
-              />
+              <Route path="/restaurants" element={<InspectionsPage />} />
               <Route path="/grocery-list" element={<GroceryListPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>

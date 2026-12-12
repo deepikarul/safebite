@@ -105,6 +105,11 @@
   color: #fff;
 }
 
+.report-form .report-form__button--cancel {
+  border-color: var(--red);
+  color: var(--red);
+}
+
 .report-form :is(input, textarea, button):focus-visible,
 .report-form__error-summary:focus {
   outline: 3px solid var(--sb-color-accent, var(--green));

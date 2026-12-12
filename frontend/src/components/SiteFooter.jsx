@@ -1,7 +1,7 @@
 import PropTypes from "prop-types";
 import "./SiteFooter.css";
 
-function SiteFooter({ showFdaLink = false }) {
+function SiteFooter({ showFdaLink = false, showBostonLink = false }) {
   const year = new Date().getFullYear();
 
   return (
@@ -29,7 +29,18 @@ function SiteFooter({ showFdaLink = false }) {
             </a>
           )}
 
-          <a href="#top">Back to top</a>
+          {showBostonLink && (
+            <a
+              href="https://data.boston.gov/dataset/food-establishment-inspections"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Boston ISD food establishment inspections dataset"
+            >
+              Boston ISD
+            </a>
+          )}
+
+          <a href="#main-content">Back to top</a>
         </nav>
       </div>
     </footer>
@@ -38,6 +49,7 @@ function SiteFooter({ showFdaLink = false }) {
 
 SiteFooter.propTypes = {
   showFdaLink: PropTypes.bool,
+  showBostonLink: PropTypes.bool,
 };
 
 export default SiteFooter;
