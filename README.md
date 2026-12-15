@@ -6,14 +6,15 @@ A full-stack food safety application created for CS 5610: Web Development at Nor
 
 SafeBite helps home cooks and people who eat out check whether the groceries they buy have been recalled and how Boston restaurants performed on their health inspections.
 
-**Old Site:** [SafeBite](https://safebite-eupn.onrender.com)
-**Updated Site:** [SafeBite New Version](https://safebite-final-project.onrender.com)
-**Repository:** [saniaanwar/safebite](https://github.com/saniaanwar/safebite)
-**Course Page:** [CS 5610 — Web Development](https://johnguerra.co/classes/webDevelopment_online_fall_2026/)
+- **NEW Updated Site:** [SafeBite New Version](https://safebite-final-project.onrender.com)
 
-## Screenshot
+- **Old Site:** [SafeBite](https://safebite-eupn.onrender.com)
+- **Repository:** [saniaanwar/safebite](https://github.com/saniaanwar/safebite)
+- **Course Page:** [CS 5610 — Web Development](https://johnguerra.co/classes/webDevelopment_online_fall_2026/)
 
-![SafeBite homepage](docs/screenshots/home_ss.png)
+## Preview
+
+![SafeBite homepage](docs/screenshots/updated_home.png)
 
 See all [screenshots](#screenshots) and the [design document](#design-documentation).
 
@@ -24,7 +25,7 @@ See all [screenshots](#screenshots) and the [design document](#design-documentat
 - **GitHub:** [saniaanwar](https://github.com/saniaanwar)
 - **Responsibility:** Food Recalls and Grocery List.
 - Includes the `recalls` and `groceryItems` collections, the recall seed script, the recalls and grocery list APIs, the Food Recalls page, and the Grocery List page with recall alerts.
-- **Shared work:** project setup and GitHub repository, Home page, the Food Recalls section of the About page, and deployment on Render with MongoDB Atlas.
+- **Shared work:** project setup and GitHub repository, Home page, the Food Recalls overview on the homepage, and deployment on Render with MongoDB Atlas.
 
 ### John Paintsil
 
@@ -55,6 +56,47 @@ The project also demonstrates:
 - Semantic HTML controls and accessible navigation.
 - ESLint, Prettier, and a Git/GitHub workflow.
 
+## Changes in the Final Version
+
+### From the usability study
+
+1. **Sign up first:** the sign-up option shows up before the Sign-in for easier accessibility
+2. **Detailed homepage:** the recall and inspection explanations (severity classes, statuses) are now on the homepage so that users see them before browsing
+3. **Back button on recalls:** added a back button when a category is selected so that users can leave the category and search everything
+4. **Clearer grocery list status:** each item row is fully highlighted green ("No active recalls") or red ("Recalled"), instead of a thin colored border
+5. **Product dropdown:** grocery items are chosen from a grouped dropdown instead of typed, which prevents misspellings. It includes everyday items with no recalls
+6. **Product images:** each grocery item shows an emoji for its product
+7. **Archived recalls:** terminated recalls moved to an Archived view, so the default view only shows active recalls
+
+### Design and accessibility
+
+8. **Unified color palette:** both feature areas now share one palette defined in `index.css`, with consistent button colors: green for approve/save, red for cancel and delete
+9. **Accessibility:** Lighthouse Accessibility and Best Practices scored 100 on every page. Fixed button text contrast and heading order, and the whole app works with only the keyboard
+10. **Semantic structure and cleanup:** every page uses the same `<main>` and `<footer>` order, the two footers were merged into one component, and unused files were removed
+
+## Design
+
+### Typography
+
+- **Sekuya:** display font for page banners and the homepage title.
+- **Fredoka:** headings (h1–h3), rounded and friendly to match the food theme.
+- **Nunito:** body text, chosen for readability and to pair with Fredoka.
+
+### Colors
+
+| Color       | Hex       | Used for                                      |
+| ----------- | --------- | --------------------------------------------- |
+| Cream       | `#fdf6e9` | Page background                               |
+| Ink         | `#2b2420` | Main text                                     |
+| Muted       | `#6b5f56` | Secondary text, input borders                 |
+| Green       | `#2f6b45` | Approve buttons, safe items, primary actions  |
+| Green dark  | `#255638` | Green button hover                            |
+| Green light | `#e3f0e7` | Safe item background                          |
+| Orange      | `#e8833a` | Accent, navbar border, focus outline          |
+| Red         | `#b3261e` | Cancel/delete buttons, recalled items, errors |
+| Red light   | `#fbe4e2` | Recall and warning backgrounds                |
+| Border      | `#eadfcf` | Card borders and dividers                     |
+
 ## Pages
 
 ### Home
@@ -62,19 +104,23 @@ The project also demonstrates:
 - Introduction to SafeBite and what it offers.
 - Links to the Food Recalls and Restaurant Inspections pages.
 - Shared navigation bar and site footer.
+- Overview of both feature areas, including recall severity classes and statuses, how the data was created, and links to official sources.
 
 ### Food Recalls
 
 - 10 category filter buttons (Produce, Dairy, Meat, Seafood, Bakery, Snacks, Frozen, Beverages, Pantry, Baby Food), and product or brand search.
 - Recall cards showing product, brand, package size, classification, status, reason, undeclared allergens, recall date, and what to do.
-- Class I, II, and III badges color-coded by severity.
-- 8 recalls per page with Previous/Next controls and a count ("Showing 9–16 of 1,008 recalls").
+- Class I and II badges in red, Class III in gray.
+- 8 recalls per page with Previous/Next controls and a count ("Showing 1-8 of 665 active recalls").
 - Link to the Grocery List.
+- Active/Archived toggle, with terminated recalls in Archived.
+- Back to all recalls button when a category is selected.
 
 ### Grocery List
 
-- Signed-out users see a prompt to sign in.
-- Signed-in users can add items, edit, and remove items.
+- Signed-out users see a prompt to sign up.
+- Signed-in users choose items from a grouped product dropdown, then edit or remove them.
+- Each item shows a product emoji and is highlighted green (no active recalls) or red (recalled).
 - Each item is checked against **ongoing** recalls. A match opens a **RECALLED ITEM!** alert with the recall details and what to do.
 - Lists are private to a user's account.
 
@@ -86,21 +132,21 @@ The project also demonstrates:
 
 ### Supporting Pages
 
-- **About:** overview of both feature areas, how the data was created, and links to official sources (FDA recalls and Boston inspection records).
-- **Sign In / Sign Up:** create an account from the sign-in dialog or sign in with an existing account. Passport sessions identify the current user for protected actions.
+- **Sign In / Sign Up:** The dialog opens on Sign Up, with a link to Sign In for existing users. Passport sessions identify the current user for protected actions.
 
 ## Screenshots
 
 | Page                   | Screenshot                                                     |
 | ---------------------- | -------------------------------------------------------------- |
-| Home                   | ![Home](docs/screenshots/home_ss.png)                          |
-| Food Recalls           | ![Food Recalls](docs/screenshots/recalls_ss.png)               |
-| Grocery List           | ![Grocery List](docs/screenshots/groceryList_ss.png)           |
+| Home                   | ![Home](docs/screenshots/updated_home.png)                     |
+| Food Recalls           | ![Food Recalls](docs/screenshots/updates_recalls.png)          |
+| Grocery List           | ![Grocery List](docs/screenshots/updated_grocery.png)          |
 | Restaurant Inspections | ![Restaurant Inspections](docs/screenshots/inspections_ss.png) |
 | Community Reports      | ![Community Reports](docs/screenshots/reports_ss.png)          |
-| About                  | ![About](docs/screenshots/about_ss.png)                        |
-| Sign In                | ![Sign In](docs/screenshots/signIn_ss.png)                     |
-| Sign Up                | ![Sign Up](docs/screenshots/signUp_ss.png)                     |
+
+| Sign Up                                    | Sign In                                    |
+| ------------------------------------------ | ------------------------------------------ |
+| ![Sign Up](docs/screenshots/signUp_ss.png) | ![Sign In](docs/screenshots/signIn_ss.png) |
 
 ## Technologies
 
@@ -201,17 +247,18 @@ Open `http://localhost:5173`. Vite forwards `/api` requests to the backend on po
 ### Food Recalls
 
 1. Select **Food Recalls** in the navigation bar.
-2. Click a category button to filter, and click it again to show all categories.
+2. Click a category button to filter, and Back to all recalls to clear it.
 3. Search by product or brand name, such as "spinach", and press Enter or **Search**. Clear the box to show all recalls again.
-4. Each card shows the recall's details. **Class I** (red) is the most serious, **Class II** (orange) may cause temporary health problems, and **Class III** (gray) is unlikely to cause harm.
+4. Class I and Class II are shown in red, Class III in gray.
 5. Use **Previous** and **Next** to move between pages.
+6. Select Archived to see terminated recalls.
 
 ### Grocery List
 
-1. Select **My Grocery List** on the Food Recalls page and sign in.
-2. Type an item, such as "spinach", and select **Add to list**.
+1. Select **My Grocery List** on the Food Recalls page and sign up or sign in.
+2. Choose an item from the dropdown, such as "Baby Spinach", and select Add to list.
 3. If the item matches an ongoing recall, a **RECALLED ITEM!** alert shows the matching recalls and what to do.
-4. Use **Edit** to rename an item and **Remove** to delete it.
+4. Use Edit to change an item and Remove to delete it.
 5. Select an item's **Recalled** badge to see its recall details again.
 
 ### Restaurant Inspections and Community Reports
@@ -225,10 +272,10 @@ Open `http://localhost:5173`. Vite forwards `/api` requests to the backend on po
 
 ### Recalls
 
-| Method | Endpoint           | Description                                                                                        |
-| ------ | ------------------ | -------------------------------------------------------------------------------------------------- |
-| GET    | `/api/recalls`     | List recalls. Query: `search`, `category`, `classification`, `status`, `page`, `pageSize` (max 50) |
-| GET    | `/api/recalls/:id` | Get one recall                                                                                     |
+| Method | Endpoint           | Description                                                                                                                                      |
+| ------ | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| GET    | `/api/recalls`     | List recalls. Query: `search`, `category`, `classification`, `status`, `archived` (`true`/`false`, default `false`), `page`, `pageSize` (max 50) |
+| GET    | `/api/recalls/:id` | Get one recall                                                                                                                                   |
 
 ### Grocery List (sign-in required; writes require a CSRF token)
 
@@ -281,10 +328,8 @@ Implemented considerations include:
 - `role="alert"` for errors.
 - A native `<dialog>` for the recall alert, which closes with Escape.
 - Responsive layouts for desktop, tablet, and mobile.
-
-## Peer Code Review
-
-**_In progress_**
+- Lighthouse Accessibility score of 100 on every page.
+- Fully usable with only the keyboard.
 
 ## Presentation and Demo Video
 
@@ -300,7 +345,7 @@ Implemented considerations include:
 
 ### How Generative AI Was Used
 
-**Sania Anwar:** I used AI to help me generate the seed script for recalls. I looked over actual recall data on the FDA website and worked with Claude to build a similar seed script for my synthetic data. I also used Claude to help me with deployment on Render and MongoDB Atlas and to help organize the README.
+**Sania Anwar:** I used AI to help me generate the seed script for recalls. I looked over actual recall data on the FDA website and worked with Claude to build a similar seed script for my synthetic data. I also used Claude to help me with deployment on Render and MongoDB Atlas and to help organize the README. In the updated version, I used it to help see and fix my Lighthouse accessibility issues.
 
 **John Paintsil:** I used as an iterative development assistant by supporting tasks such as reviewing project requirements, planning and organizing information architecture, and refining design documentation to enhance overall project quality and accessibility
 
