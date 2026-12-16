@@ -87,8 +87,6 @@ function RestaurantResults({
         priority.
       </p>
 
-      <p>Health grades use the latest inspection’s fictional violation points. A: 0–13, B: 14–27, C: 28 or more.</p>
-
       <div className="restaurant-results__sort-summary">
         <p id="restaurant-sort-summary" role="status">
           {sortSummary}
@@ -198,8 +196,6 @@ function RestaurantResults({
                 );
               })}
 
-              <th scope="col">Street address</th>
-              <th scope="col">Health grade</th>
               <th scope="col">Details</th>
             </tr>
           </thead>
@@ -207,7 +203,7 @@ function RestaurantResults({
           <tbody>
             {restaurants.length === 0 && (
               <tr>
-                <td colSpan={7}>
+                <td colSpan={5}>
                   {loading
                     ? "Loading restaurants..."
                     : "No restaurants match these filters. Try another search or use Clear."}
@@ -233,14 +229,12 @@ function RestaurantResults({
                     {restaurant.latestResult === "pass" ? "Pass" : "Fail"}
                   </span>
                 </td>
-                <td>{restaurant.address || "Address unavailable"}</td>
-                <td>{restaurant.healthGrade ?? "Not graded"}</td>
                 <td>
                   <button
                     className="restaurant-results__details"
                     type="button"
                     disabled={loading}
-                    aria-label={`View details for ${restaurant.restaurantName}, ${restaurant.address || restaurant.neighborhood}`}
+                    aria-label={`View details for ${restaurant.restaurantName}`}
                     onClick={(event) =>
                       onSelect(restaurant.restaurantId, event.currentTarget)
                     }
@@ -263,8 +257,6 @@ RestaurantResults.propTypes = {
       restaurantId: PropTypes.string.isRequired,
       restaurantName: PropTypes.string.isRequired,
       neighborhood: PropTypes.string.isRequired,
-      address: PropTypes.string,
-      healthGrade: PropTypes.oneOf(["A", "B", "C"]),
       latestInspectionDate: PropTypes.string.isRequired,
       latestResult: PropTypes.oneOf(["pass", "fail"]).isRequired,
     }),

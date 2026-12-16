@@ -6,7 +6,7 @@ import RestaurantDetails from "./RestaurantDetails";
 import InspectionsSnapshot from "./InspectionsSnapshot";
 import { fetchRestaurants } from "./api";
 import "./InspectionsPage.css";
-import SiteFooter from "../SiteFooter.jsx";
+import RestaurantFooter from "./RestaurantFooter.jsx";
 
 const NEIGHBORHOODS = [
   "Back Bay",
@@ -129,79 +129,75 @@ function InspectionsPage() {
   const resultLabel = query.result ? query.result.toUpperCase() : "All results";
 
   return (
-    <>
-      <main className="inspections-workspace">
-        <PageBanner
-          title="RESTAURANT INSPECTIONS"
-          image="/restaurant-banner.jpg"
-          position="center 65%"
-        />
-        <section className="inspections-page" aria-label="Restaurant workspace">
-          {/* Preserve the search view while displaying details. */}
-          <div hidden={selectedRestaurantId !== null}>
-            <InspectionsSnapshot
-              total={snapshotData?.total ?? 0}
-              summary={snapshotData?.summary ?? null}
-              loading={loading && !snapshotData}
-              error={failed}
-            />
+    <div className="inspections-workspace">
+      <PageBanner
+        title="RESTAURANT INSPECTIONS"
+        image="/restaurant-banner.jpg"
+        position="center 65%"
+      />
+      <section className="inspections-page" aria-label="Restaurant workspace">
+        {/* Preserve the search view while displaying details. */}
+        <div hidden={selectedRestaurantId !== null}>
+          <InspectionsSnapshot
+            total={snapshotData?.total ?? 0}
+            summary={snapshotData?.summary ?? null}
+            loading={loading && !snapshotData}
+            error={failed}
+          />
 
-            <RestaurantSearch
-              neighborhoods={NEIGHBORHOODS}
-              onSearch={handleSearch}
-            />
+          <RestaurantSearch
+            neighborhoods={NEIGHBORHOODS}
+            onSearch={handleSearch}
+          />
 
-            <p className="inspections-page__summary">
-              Search criteria: {query.name || "All names"} ·{" "}
-              {query.neighborhood || "All neighborhoods"} · {resultLabel}
-            </p>
+          <p className="inspections-page__summary">
+            Search criteria: {query.name || "All names"} ·{" "}
+            {query.neighborhood || "All neighborhoods"} · {resultLabel}
+          </p>
 
-            {loading && !lastData && (
-              <p role="status">Loading restaurants...</p>
-            )}
+          {loading && !lastData && <p role="status">Loading restaurants...</p>}
 
-            {failed && (
-              <div className="inspections-page__error" role="alert">
-                <p>Could not load restaurants. Please try again.</p>
+          {failed && (
+            <div className="inspections-page__error" role="alert">
+              <p>Could not load restaurants. Please try again.</p>
 
-                <button
-                  className="inspections-page__retry"
-                  type="button"
-                  onClick={retry}
-                >
-                  Try again
-                </button>
-              </div>
-            )}
+              <button
+                className="inspections-page__retry"
+                type="button"
+                onClick={retry}
+              >
+                Try again
+              </button>
+            </div>
+          )}
 
-            {lastData && !failed && (
-              <RestaurantResults
-                restaurants={data?.restaurants ?? lastData.restaurants}
-                total={lastData.total}
-                page={lastData.page}
-                totalPages={lastData.totalPages}
-                loading={loading}
-                sortFields={query.sort}
-                onSortChange={handleSortChange}
-                onResetSort={resetSort}
-                onPageChange={goToPage}
-                onSelect={openDetails}
-              />
-            )}
-          </div>
-
-          {selectedRestaurantId !== null && (
-            <RestaurantDetails
-              key={selectedRestaurantId}
-              restaurantId={selectedRestaurantId}
-              onBack={closeDetails}
+          {lastData && !failed && (
+            <RestaurantResults
+              restaurants={data?.restaurants ?? lastData.restaurants}
+              total={lastData.total}
+              page={lastData.page}
+              totalPages={lastData.totalPages}
+              loading={loading}
+              sortFields={query.sort}
+              onSortChange={handleSortChange}
+              onResetSort={resetSort}
+              onPageChange={goToPage}
+              onSelect={openDetails}
             />
           )}
-        </section>
-      </main>
+        </div>
 
-      <SiteFooter showBostonLink />
-    </>
+        {selectedRestaurantId !== null && (
+          <RestaurantDetails
+            key={selectedRestaurantId}
+            restaurantId={selectedRestaurantId}
+            onBack={closeDetails}
+          />
+        )}
+      </section>
+
+      <RestaurantFooter />
+    </div>
   );
 }
 

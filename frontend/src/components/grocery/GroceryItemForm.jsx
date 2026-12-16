@@ -1,7 +1,6 @@
 import { useState } from "react";
 import PropTypes from "prop-types";
 import "./GroceryItemForm.css";
-import ProductSelect from "./ProductSelect.jsx";
 
 function GroceryItemForm({ onAdd }) {
   const [name, setName] = useState("");
@@ -10,8 +9,10 @@ function GroceryItemForm({ onAdd }) {
 
   async function handleSubmit(event) {
     event.preventDefault();
-    if (!name) {
-      setError("Choose a product.");
+    const trimmed = name.trim();
+
+    if (trimmed.length < 2) {
+      setError("Enter at least 2 characters.");
       return;
     }
 
@@ -19,7 +20,7 @@ function GroceryItemForm({ onAdd }) {
     setError("");
 
     try {
-      await onAdd(name);
+      await onAdd(trimmed);
       setName("");
     } catch (err) {
       setError(err.message);
@@ -34,11 +35,13 @@ function GroceryItemForm({ onAdd }) {
         Add an item to your list
       </label>
       <div className="grocery-form__row">
-        <ProductSelect
+        <input
           id="grocery-item-name"
+          type="text"
           value={name}
-          onChange={setName}
-          disabled={saving}
+          onChange={(event) => setName(event.target.value)}
+          placeholder="Example: Spinach, Butter, Lemon"
+          maxLength={60}
         />
         <button type="submit" disabled={saving}>
           {saving ? "Adding…" : "Add to list"}

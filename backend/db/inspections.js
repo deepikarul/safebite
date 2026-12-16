@@ -1,14 +1,6 @@
 import { db } from "./connection.js";
 import { DEFAULT_RESTAURANT_SORT } from "../validation/restaurantSort.js";
 
-// NYC-inspired thresholds for fictional inspection points.
-export function healthGrade(points) {
-  if (!Number.isInteger(points) || points < 0) return null;
-  if (points <= 13) return "A";
-  if (points <= 27) return "B";
-  return "C";
-}
-
 export async function listRestaurants({
   name = "",
   neighborhood = "",
@@ -57,9 +49,7 @@ export async function listRestaurants({
           _id: "$restaurantId",
           restaurantName: { $first: "$restaurantName" },
           neighborhood: { $first: "$neighborhood" },
-          address: { $first: "$address" },
           latestInspectionDate: { $first: "$inspectionDate" },
-          violationPoints: { $first: "$violationPoints" },
           latestResult: { $first: "$result" },
           inspectionCount: { $sum: 1 },
         },
@@ -71,10 +61,8 @@ export async function listRestaurants({
           restaurantId: "$_id",
           restaurantName: 1,
           neighborhood: 1,
-          address: 1,
           latestInspectionDate: 1,
           latestResult: 1,
-          violationPoints: 1,
           inspectionCount: 1,
         },
       },
@@ -120,10 +108,7 @@ export async function listRestaurants({
   const total = metadata?.total ?? 0;
 
   return {
-    restaurants: (data?.restaurants ?? []).map(({ violationPoints, ...restaurant }) => ({
-      ...restaurant,
-      healthGrade: healthGrade(violationPoints),
-    })),
+    restaurants: data?.restaurants ?? [],
     total,
     page,
     pageSize,
@@ -156,7 +141,6 @@ export async function getRestaurantDetails(restaurantId) {
       restaurantName: latest.restaurantName,
       neighborhood: latest.neighborhood,
       address: latest.address,
-      healthGrade: healthGrade(latest.violationPoints),
       isSynthetic: latest.isSynthetic,
     },
     inspections: records.map(({ inspectionDate, result, violations }) => ({

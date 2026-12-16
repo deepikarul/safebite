@@ -91,7 +91,6 @@ for (const profile of profiles) {
     // Use the same profile for every inspection of this restaurant.
     inspections.push({
       ...sample,
-      violationPoints: sample.result === "pass" ? 0 : 14 + (restaurantNumber % 4) * 7,
       restaurantId: `demo-rest-${number}`,
       restaurantName: restaurantName.trim(),
       neighborhood,

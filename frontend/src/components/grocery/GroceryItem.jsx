@@ -1,8 +1,6 @@
 import { useState } from "react";
 import PropTypes from "prop-types";
 import "./GroceryItem.css";
-import ProductSelect from "./ProductSelect.jsx";
-import { PRODUCT_EMOJI } from "./products.js";
 
 function GroceryItem({ item, onUpdate, onDelete, onShowRecalls }) {
   const [editing, setEditing] = useState(false);
@@ -14,8 +12,10 @@ function GroceryItem({ item, onUpdate, onDelete, onShowRecalls }) {
 
   async function handleSave(event) {
     event.preventDefault();
-    if (!name) {
-      setError("Choose a product.");
+    const trimmed = name.trim();
+
+    if (trimmed.length < 2) {
+      setError("Enter at least 2 characters.");
       return;
     }
 
@@ -23,7 +23,7 @@ function GroceryItem({ item, onUpdate, onDelete, onShowRecalls }) {
     setError("");
 
     try {
-      await onUpdate(item._id, name);
+      await onUpdate(item._id, trimmed);
       setEditing(false);
     } catch (err) {
       setError(err.message);
@@ -53,40 +53,31 @@ function GroceryItem({ item, onUpdate, onDelete, onShowRecalls }) {
   }
 
   return (
-    <li
-      className={`grocery-item ${recalled ? "grocery-item--recalled" : "grocery-item--safe"}`}
-    >
+    <li className={`grocery-item${recalled ? " grocery-item--recalled" : ""}`}>
       {editing ? (
         <form className="grocery-item__edit" onSubmit={handleSave}>
           <label htmlFor={inputId} className="grocery-item__label">
-            Choose a new item
+            Edit item name
           </label>
-          <ProductSelect
+          <input
             id={inputId}
+            type="text"
             value={name}
-            onChange={setName}
-            disabled={busy}
+            onChange={(event) => setName(event.target.value)}
+            maxLength={60}
           />
-          <button type="submit" className="grocery-item__save" disabled={busy}>
+          <button type="submit" disabled={busy}>
             Save
           </button>
-          <button
-            type="button"
-            className="grocery-item__cancel"
-            onClick={handleCancel}
-            disabled={busy}
-          >
+          <button type="button" onClick={handleCancel} disabled={busy}>
             Cancel
           </button>
         </form>
       ) : (
         <>
-          <span className="grocery-item__emoji" aria-hidden="true">
-            {PRODUCT_EMOJI[item.name] ?? "🛒"}
-          </span>
           <span className="grocery-item__name">{item.name}</span>
 
-          {recalled ? (
+          {recalled && (
             <button
               type="button"
               className="grocery-item__badge"
@@ -94,8 +85,6 @@ function GroceryItem({ item, onUpdate, onDelete, onShowRecalls }) {
             >
               Recalled ({item.recalls.length})
             </button>
-          ) : (
-            <span className="grocery-item__safe">No active recalls</span>
           )}
 
           <div className="grocery-item__actions">
@@ -106,12 +95,7 @@ function GroceryItem({ item, onUpdate, onDelete, onShowRecalls }) {
             >
               Edit
             </button>
-            <button
-              type="button"
-              className="grocery-item__remove"
-              onClick={handleDelete}
-              disabled={busy}
-            >
+            <button type="button" onClick={handleDelete} disabled={busy}>
               Remove
             </button>
           </div>
