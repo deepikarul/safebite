@@ -202,7 +202,7 @@ function ReportForm({ initialReport = null, onSave, onCancel }) {
           </button>
 
           <button
-            className="report-form__button report-form__button--cancel"
+            className="report-form__button"
             type="button"
             onClick={() => {
               if (!savingRef.current) {

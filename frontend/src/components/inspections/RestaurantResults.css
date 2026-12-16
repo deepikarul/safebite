@@ -2,7 +2,7 @@
   min-width: 0;
   margin-top: 1.5rem;
   padding: clamp(1rem, 2.5vw, 1.75rem);
-  border: 1px solid var(--sb-color-border, var(--border));
+  border: 1px solid var(--sb-color-border, #dfe6ed);
   border-radius: 1rem;
   background: var(--sb-color-background, #fff);
 }
@@ -24,7 +24,7 @@
 
 .restaurant-results__header p {
   margin: 0;
-  color: var(--sb-color-muted, var(--muted));
+  color: var(--sb-color-muted, #52616c);
   font-size: 0.875rem;
 }
 
@@ -39,7 +39,7 @@
 
 .restaurant-results__pagination p {
   margin: 0;
-  color: var(--sb-color-muted, var(--muted));
+  color: var(--sb-color-muted, #52616c);
   font-size: 0.875rem;
   text-align: center;
   white-space: nowrap;
@@ -49,7 +49,7 @@
 .restaurant-results__details {
   min-height: 2.75rem;
   padding: 0.625rem 1rem;
-  border: 1px solid var(--sb-color-accent, var(--green));
+  border: 1px solid var(--sb-color-accent, #315d69);
   border-radius: var(--sb-control-radius, 999px);
   background: var(--sb-color-background, #fff);
   color: inherit;
@@ -69,15 +69,15 @@
 
 .restaurant-results__pagination button:disabled,
 .restaurant-results__details:disabled {
-  border-color: var(--sb-color-border, var(--border));
-  background: var(--sb-color-surface, var(--cream));
-  color: var(--sb-color-muted, var(--muted));
+  border-color: var(--sb-color-border, #dfe6ed);
+  background: var(--sb-color-surface, #eef3f4);
+  color: var(--sb-color-muted, #52616c);
   cursor: not-allowed;
 }
 
 .restaurant-results__pagination button:focus-visible,
 .restaurant-results__details:focus-visible {
-  outline: 3px solid var(--sb-color-accent, var(--green));
+  outline: 3px solid var(--sb-color-accent, #315d69);
   outline-offset: 3px;
 }
 
@@ -99,7 +99,7 @@
 .restaurant-results__table th,
 .restaurant-results__table td {
   padding: 0.875rem 1rem;
-  border-bottom: 1px solid var(--sb-color-border, var(--border));
+  border-bottom: 1px solid var(--sb-color-border, #dfe6ed);
 }
 
 /* Keep column headings visible during vertical scrolling. */
@@ -107,7 +107,7 @@
   position: sticky;
   top: 0;
   z-index: 2;
-  background: var(--sb-color-surface, var(--cream));
+  background: var(--sb-color-surface, #eef3f4);
 }
 
 /* Keep restaurant names visible during horizontal scrolling. */
@@ -128,7 +128,7 @@
   display: inline-block;
   padding: 0.125rem 0.625rem;
   border-radius: 1rem;
-  background: var(--sb-color-surface, var(--cream));
+  background: var(--sb-color-surface, #eef3f4);
   font-size: 0.875rem;
   font-weight: 600;
 }
@@ -170,24 +170,24 @@
 }
 
 .restaurant-results__result--pass {
-  background: var(--sb-color-pass-surface, var(--green-light));
-  color: var(--sb-color-pass, var(--green));
+  background: var(--sb-color-pass-surface, #e3f0e7);
+  color: var(--sb-color-pass, #2f6b45);
 }
 
 .restaurant-results__result--fail {
-  background: var(--sb-color-fail-surface, var(--red-light));
-  color: var(--sb-color-fail, var(--red));
+  background: var(--sb-color-fail-surface, #fdebd6);
+  color: var(--sb-color-fail, #a64b1f);
 }
 
 .restaurant-results__pagination button:not(:disabled):hover,
 .restaurant-results__details:hover {
-  background: var(--sb-color-surface, var(--cream));
+  background: var(--sb-color-surface, #fdf6e9);
 }
 
 .restaurant-results__sort-help,
 .restaurant-results__sort-summary p {
   margin: 0;
-  color: var(--sb-color-muted, var(--muted));
+  color: var(--sb-color-muted, #52616c);
   font-size: 0.875rem;
 }
 
@@ -205,7 +205,7 @@
   padding: 0.5rem;
   border: 0;
   background: transparent;
-  color: var(--sb-color-accent, var(--green));
+  color: var(--sb-color-accent, #315d69);
   font: inherit;
   font-size: 0.875rem;
   text-decoration: underline;
@@ -235,7 +235,7 @@
 }
 
 .restaurant-results__sort-button[data-active="true"] {
-  color: var(--sb-color-accent, var(--green));
+  color: var(--sb-color-accent, #315d69);
 }
 
 .restaurant-results__sort-priority {
@@ -245,7 +245,7 @@
   height: 1.25rem;
   padding: 0 0.125rem;
   border-radius: 999px;
-  background: var(--sb-color-accent, var(--green));
+  background: var(--sb-color-accent, #315d69);
   color: #fff;
   font-size: 0.75rem;
 }
@@ -256,7 +256,7 @@
 
 .restaurant-results__sort-button:focus-visible,
 .restaurant-results__sort-summary button:focus-visible {
-  outline: 3px solid var(--sb-color-accent, var(--green));
+  outline: 3px solid var(--sb-color-accent, #315d69);
   outline-offset: 3px;
   border-radius: 0.25rem;
 }

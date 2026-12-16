@@ -1,7 +1,7 @@
 .inspections-snapshot {
   margin: 1.5rem 0 2rem;
   padding: clamp(1rem, 2.5vw, 1.75rem);
-  border: 1px solid var(--sb-color-border, var(--border));
+  border: 1px solid var(--sb-color-border, #dfe6ed);
   border-radius: 1rem;
   background: var(--sb-color-background, #fff);
 }
@@ -14,7 +14,7 @@
 
 .inspections-snapshot__heading p,
 .inspections-snapshot__note {
-  color: var(--sb-color-muted, var(--muted));
+  color: var(--sb-color-muted, #52616c);
   font-size: 0.875rem;
 }
 
@@ -32,11 +32,11 @@
 .inspections-snapshot__metric {
   padding: 1rem;
   border-radius: 0.75rem;
-  background: var(--sb-color-surface, var(--cream));
+  background: var(--sb-color-surface, #eef3f4);
 }
 
 .inspections-snapshot__metric dt {
-  color: var(--sb-color-muted, var(--muted));
+  color: var(--sb-color-muted, #52616c);
   font-size: 0.875rem;
 }
 
@@ -73,14 +73,14 @@
 }
 
 .inspections-snapshot__bar-label span {
-  color: var(--sb-color-muted, var(--muted));
+  color: var(--sb-color-muted, #52616c);
 }
 
 .inspections-snapshot__track {
   height: 0.875rem;
   overflow: hidden;
   border-radius: 1rem;
-  background: var(--sb-color-surface, var(--cream));
+  background: var(--sb-color-surface, #eef3f4);
 }
 
 .inspections-snapshot__fill {
@@ -90,11 +90,11 @@
 }
 
 .inspections-snapshot__fill--pass {
-  background: var(--sb-color-pass, var(--green));
+  background: var(--sb-color-pass, #2d6b5f);
 }
 
 .inspections-snapshot__fill--fail {
-  background: var(--sb-color-fail, var(--red));
+  background: var(--sb-color-fail, #b35927);
 }
 
 .inspections-snapshot__note {

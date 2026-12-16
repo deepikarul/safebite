@@ -5,6 +5,7 @@ import InspectionsPage from "./components/inspections/InspectionsPage.jsx";
 import RecallsPage from "./components/recalls/RecallsPage.jsx";
 import AuthProvider from "./components/auth/AuthProvider.jsx";
 import AuthDialog from "./components/auth/AuthDialog.jsx";
+import About from "./components/About.jsx";
 import GroceryListPage from "./components/grocery/GroceryListPage.jsx";
 import "./App.css";
 
@@ -23,7 +24,15 @@ function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/recalls" element={<RecallsPage />} />
-              <Route path="/restaurants" element={<InspectionsPage />} />
+              <Route path="/about" element={<About />} />
+              <Route
+                path="/restaurants"
+                element={
+                  <main>
+                    <InspectionsPage />
+                  </main>
+                }
+              />
               <Route path="/grocery-list" element={<GroceryListPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
