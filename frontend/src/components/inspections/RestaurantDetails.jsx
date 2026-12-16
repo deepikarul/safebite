@@ -101,7 +101,17 @@ function RestaurantDetails({ restaurantId, onBack }) {
             {data.restaurant.neighborhood} · {data.restaurant.address}
           </p>
 
-          <h3>Inspection history</h3>
+          <p>Health grade (demo): {data.restaurant.healthGrade ?? "Not graded"}</p>
+
+          <div className="restaurant-details__history-header">
+            <h3>Inspection history</h3>
+            <a
+              className="restaurant-details__reports-link"
+              href="#community-reports-title"
+            >
+              Jump to community reports <span aria-hidden="true">↓</span>
+            </a>
+          </div>
           <p>Inspections are shown newest first.</p>
 
           <ol className="restaurant-details__history">

@@ -128,7 +128,8 @@ The project also demonstrates:
 
 - Filter by restaurant name, neighborhood, or latest inspection result. The snapshot and paginated table reflect the matching restaurants.
 - Combine table sorts by restaurant, neighborhood, latest inspection date, or result. The server sorts the matching results before selecting a page.
-- Open **View details** for the inspection history, recorded violations, and community reports.
+- Use the street address to tell apart locations that share a name. The table and details show an A–C demo health grade based on the latest inspection’s fictional violation points (A: 0–13, B: 14–27, C: 28+).
+- Open **View details** for the inspection history and violations. The **Jump to community reports** link on the right takes you to the bottom of the page.
 
 ### Supporting Pages
 
@@ -265,8 +266,14 @@ Open `http://localhost:5173`. Vite forwards `/api` requests to the backend on po
 
 1. Open **Restaurants**, enter a name or choose filters, then select **Search**.
 2. Select table headings to add a sort. Select a heading again to reverse the sort, then once more to remove it. The numbers indicate sort priority.
-3. Open **View details** to read the inspection history and community reports.
+3. Compare street addresses and health grades, then open **View details**. Use **Jump to community reports** on the right to go to that section.
 4. Sign in and select **Share an observation** to post a dated report. Use **Edit report** or **Delete report** to manage your own submissions.
+
+### Restaurant usability study
+
+John Paintsil tested restaurant search, inspection history, and the community report workflow across three moderated sessions. The findings informed the street address column, A–C demo health grades, and the shortcut to Community reports.
+
+The [SafeBite Usability Study Report](https://docs.google.com/document/d/1rv5xgry_-9BCoKQmbkHOxIHQavrqX5SpMXCouFOpRgw/edit) includes the study tasks, questionnaire findings, and links to the three session recordings. The recordings require instructor access through Google Drive.
 
 ## API Endpoints
 
@@ -333,8 +340,9 @@ Implemented considerations include:
 
 ## Presentation and Demo Video
 
-- **Slides:** [Combined SafeBite presentation](https://docs.google.com/presentation/d/1dFxLx2GkwVjtvle4HlxhMK3JWBH_QxzeZpegDxLaHzs/edit)
-- **Demo video:** [Combined SafeBite presentation and demos](https://drive.google.com/file/d/1SsLUA040zozFoQfup0_eNMyxv2q_DYx4/view)
+- **Slides:** [Combined SafeBite presentation](https://docs.google.com/presentation/d/1QZ7KkP9yGyn9_XwGbYGx8pyIbEg138vRaXrDnYYex6E/edit)
+- **Demo video:** [SafeBite final project walkthrough](https://www.youtube.com/watch?v=CU2tWvNKQp0)
+- **Usability study:** [SafeBite Usability Study Report](https://docs.google.com/document/d/1rv5xgry_-9BCoKQmbkHOxIHQavrqX5SpMXCouFOpRgw/edit), including session recordings with instructor access.
 
 ## Generative AI Disclosure
 
