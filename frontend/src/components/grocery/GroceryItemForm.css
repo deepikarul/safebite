@@ -13,17 +13,17 @@
   gap: 0.5rem;
 }
 
-.grocery-form__row input {
+.grocery-form__row select {
   flex: 1;
   min-width: 0;
   padding: 0.75rem 1rem;
   font: inherit;
   background: white;
-  border: 2px solid #d9cfc1;
+  border: 2px solid var(--muted);
   border-radius: 999px;
 }
 
-.grocery-form__row input:focus {
+.grocery-form__row select:focus {
   border-color: var(--green);
   outline: none;
 }
@@ -40,7 +40,7 @@
 }
 
 .grocery-form__row button:hover:not(:disabled) {
-  background: #255638;
+  background: var(--green-dark);
 }
 
 .grocery-form__row button:disabled {
@@ -50,5 +50,5 @@
 
 .grocery-form__error {
   margin: 0;
-  color: #8f1d17;
+  color: var(--red);
 }

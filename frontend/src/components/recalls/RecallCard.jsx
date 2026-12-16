@@ -19,7 +19,7 @@ function RecallCard({ recall }) {
   return (
     <article className="recall-card">
       <p className="recall-card-category">{recall.category}</p>
-      <h3>{recall.product}</h3>
+      <h2>{recall.product}</h2>
       <p className="recall-card-brand">
         {recall.brand} · {recall.packageSize}
       </p>

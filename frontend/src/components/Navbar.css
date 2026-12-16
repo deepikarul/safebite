@@ -65,7 +65,7 @@
 }
 .navbar-account__error {
   max-width: 17rem;
-  color: #9b341d;
+  color: var(--red);
 }
 
 .navbar-links a {
@@ -82,12 +82,6 @@
 .navbar-links a.active {
   color: var(--ink);
   border-bottom-color: var(--green);
-}
-
-.navbar-link-unavailable {
-  color: var(--muted);
-  font-weight: 700;
-  cursor: not-allowed;
 }
 
 @media (max-width: 600px) {

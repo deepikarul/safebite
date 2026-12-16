@@ -1,17 +1,17 @@
 /* Map the restaurant workspace to Sania's shared SafeBite theme. */
 .inspections-workspace {
-  --sb-color-text: var(--ink, #2b2420);
-  --sb-color-muted: var(--muted, #6b5f56);
-  --sb-color-accent: var(--green, #2f6b45);
-  --sb-color-accent-hover: #245536;
-  --sb-color-border: #eadfcf;
-  --sb-color-control-border: #8d7b68;
-  --sb-color-surface: var(--cream, #fdf6e9);
+  --sb-color-text: var(--ink);
+  --sb-color-muted: var(--muted);
+  --sb-color-accent: var(--green);
+  --sb-color-accent-hover: var(--green-dark);
+  --sb-color-border: var(--border);
+  --sb-color-control-border: var(--muted);
+  --sb-color-surface: var(--cream);
   --sb-color-background: #fff;
-  --sb-color-pass: var(--green, #2f6b45);
-  --sb-color-pass-surface: #e3f0e7;
-  --sb-color-fail: #a64b1f;
-  --sb-color-fail-surface: #fdebd6;
+  --sb-color-pass: var(--green);
+  --sb-color-pass-surface: var(--green-light);
+  --sb-color-fail: var(--red);
+  --sb-color-fail-surface: var(--red-light);
   --sb-font-family: "Nunito", system-ui, sans-serif;
   --sb-font-heading: "Fredoka", "Nunito", sans-serif;
   --sb-content-width: 76rem;

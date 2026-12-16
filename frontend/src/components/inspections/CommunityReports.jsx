@@ -348,14 +348,14 @@ function CommunityReports({ restaurantId }) {
         <>
           {!canWrite && (
             <div className="community-reports__notice">
-              <p>Sign in to share an observation or manage your own reports.</p>
+              <p>Sign up to share an observation or manage your own reports.</p>
               <button
                 className="community-reports__button"
                 type="button"
-                onClick={() => openAuth("login")}
+                onClick={() => openAuth("register")}
                 disabled={authLoading || authWorking}
               >
-                Sign in
+                Sign up
               </button>
             </div>
           )}
@@ -407,7 +407,7 @@ function CommunityReports({ restaurantId }) {
                         </button>
 
                         <button
-                          className="community-reports__button"
+                          className="community-reports__button community-reports__button--danger"
                           type="button"
                           disabled={controlsDisabled}
                           aria-expanded={
@@ -449,7 +449,7 @@ function CommunityReports({ restaurantId }) {
 
                           <div className="community-reports__report-actions">
                             <button
-                              className="community-reports__button"
+                              className="community-reports__button community-reports__button--cancel"
                               ref={cancelDeleteRef}
                               type="button"
                               disabled={isMutating}
